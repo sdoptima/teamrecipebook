@@ -180,8 +180,12 @@ h3.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .ing li{font-size:11.5px;line-height:1.35;padding:2px 0 2px 15px;position:relative;border-bottom:1px dotted rgba(166,124,37,.35)}
 .ing li::before{content:"\2744";position:absolute;left:0;top:3px;font-size:9px;color:var(--gold)}
 .dir ol{list-style:none;counter-reset:s}
+.ing li.grp,.dir li.grp{font-family:'Playfair Display',serif;font-weight:800;font-style:italic;font-size:13px;color:var(--berry);padding:6px 0 2px;border:none;margin:0;counter-reset:s;counter-increment:none}
+.ing li.grp:first-child,.dir li.grp:first-child{padding-top:0}
+.ing li.grp::before,.dir li.grp::before{display:none}
+.mgrid li.grp{font-size:16px!important;padding-left:0!important}
 .dir li{counter-increment:s;font-size:11.5px;line-height:1.45;padding-left:24px;position:relative;margin-bottom:5px}
-.dir li::before{content:counter(s);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--navy2);color:var(--gold2);
+.dir li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--navy2);color:var(--gold2);
   font-family:'Playfair Display',serif;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center}
 .tip{margin-top:8px;font-family:'Caveat',cursive;font-size:18px;line-height:1.15;color:var(--pine);background:rgba(45,90,76,.07);border-radius:6px;padding:5px 10px 4px;margin-bottom:8px}
 .tip b{color:var(--berry);font-weight:700}
@@ -284,15 +288,73 @@ const CHEFS = [
      "Remove the springform pan sides. Run a knife under the bottom of the cake to release it, then slide it onto a serving platter."
    ],
    tipLabel:"Family note", tip:"A family favorite Jessica makes every year. Her son Alex loves it so much he asked for it for his birthday, so this year the family gets to enjoy it twice!"},
-  {name:"Sarah Devereaux", role:"Math VR / Curriculum Designer", category:"Main Course", placeholder:false, recipePending:true,
+  {name:"Sarah Devereaux", role:"Math VR / Curriculum Designer", category:"Main Course", placeholder:false,
    story:[
      "In a cozy corner of North Florida, Sarah builds virtual worlds where students can walk around inside a graph, stretch a parabola with their bare hands, and watch fractions come to life. Her two black kitties are convinced they're her co-designers, and they take turns strolling across the keyboard to 'debug' her latest level.",
-     "When she isn't solving for x, Sarah is painting, crafting, leveling up in her favorite video games, or being the fun auntie who always has a project and a puzzle ready to go. And at team meetings, everyone knows to stick around until the very end, because Sarah's boss always saves the last word for her: one more joke to wrap things up."
+     "When she isn't solving for x, Sarah is painting, crafting, leveling up in her favorite video games, or being the fun auntie who always has a project and a puzzle ready to go. And at team meetings, everyone knows to stick around until the very end, because Sarah's boss always saves the last word for her and her partner in pun, Rachel: one more dad joke to wrap things up."
    ],
    jokeLabel:"Auntie joke",
-   joke:{q:"A crew of pi-rats was following their captain to buried treasure. \u201cHow much farther, Captain?\u201d they asked.", a:"\u201cArrr, just 3.14 yards!\u201d"},
-   title:"Yorkshire Pudding & Roast Beef"},
-  {name:"Team Member 3",  role:"Role / Title", category:"Side Dish"},
+   joke:{q:"A pi-rat was following their captain. The captain asked, \u201cHow many paces away be thy treasure?\u201d", a:"The pi-rat replied, \u201c3.14, cap\u2019n!\u201d"},
+   title:"Yorkshire Pudding & Roast Beef", serves:"6–8", prep:"20 min", cook:"About 2 hr", extra:"Rest 20–30 min",
+   ingredients:[
+     "# The Roast Beef",
+     "1 bone-in standing rib roast (4–6 lb, about 3 ribs)",
+     "2 tbsp olive oil or softened butter",
+     "4 garlic cloves, minced",
+     "1 tbsp fresh rosemary, chopped (or 1 tsp dried)",
+     "1 tsp fresh thyme leaves (or ½ tsp dried)",
+     "1 tbsp kosher salt",
+     "2 tsp coarse black pepper",
+     "# The Yorkshire Pudding",
+     "¾ cup plus 2 tbsp all-purpose flour",
+     "½ tsp salt",
+     "½ cup milk",
+     "2 large eggs, beaten",
+     "½ cup water",
+     "Hot beef drippings or melted butter (enough for a ¼-inch layer)"
+   ],
+   steps:[
+     "# The Roast Beef",
+     "Take the roast out of the refrigerator 1 to 2 hours before cooking. Preheat the oven to 450°F. Pat the roast dry, then rub it all over with the oil, garlic, rosemary, thyme, salt and pepper.",
+     "Set the roast bone-side down (fat side up) in a roasting pan. Roast for 15 minutes at 450°F to brown the outside.",
+     "Reduce the heat to 325°F and keep roasting, about 13 to 15 minutes per pound, until a meat thermometer in the thickest part reads 120–125°F for medium-rare (130–135°F for medium).",
+     "Move the roast to a cutting board, tent loosely with foil, and let it rest 20 to 30 minutes. Save the pan drippings for the Yorkshire pudding. Slice between the bones and across the grain to serve.",
+     "# The Yorkshire Pudding",
+     "Have all ingredients at room temperature, about 70°F. Raise the oven to 400°F (perfect timing while the roast rests). Sift the flour and salt into a bowl.",
+     "Make a well in the center, pour in the milk and stir it in. Beat in the eggs, then add the water. Beat the batter until large bubbles rise to the surface. (The batter can be covered and refrigerated for 1 hour; beat it again before cooking.)",
+     "Pour ¼ inch of hot beef drippings or melted butter into a 9 × 12-inch baking dish or 6 regular muffin cups. Heat the dish or pan in the oven until hot.",
+     "Pour in the batter and bake for 20 minutes. Reduce the heat to 350°F and bake 10 to 15 minutes longer, until puffed and golden brown. Serve immediately, cut into squares."
+   ],
+   tip:"Yorkshire pudding was traditionally baked right under the roast to catch the drippings. Today it bakes in its own hot pan, so serve it straight from the dish in place of the usual potatoes or bread."},
+  {name:"Tina Shang", role:"Director of Emerging Technology & Product Innovation", category:"Dessert", placeholder:false,
+   story:[
+     "Tina's corner of the world looks like a page from a storybook: a teacup that never seems to run dry, a jungle of happy houseplants, and a tall stack of novels patiently waiting their turn. As Director of Emerging Technology & Product Innovation, she spends her days dreaming up what's next, as well as wearing many hats in the company, making her a valuable director. To all of us, she's lovingly known as Momma Tina.",
+     "At home, her herd of Aussiedoodles keeps everyone (and everything) neatly rounded up, while a few cats watch from the windowsill and wonder why the dogs work so hard. Somewhere between her many hobbies, Tina layers up a pan of Chocolate Lush, a dessert that disappears faster than the last chapter of a really good book."
+   ],
+   jokeLabel:"Bookish joke",
+   joke:{q:"What's the golden rule of Tina's book club?", a:"Reading the book is optional; finishing the wine or tea is mandatory."},
+   title:"Chocolate Lush", serves:"12", prep:"25 min", cook:"15 min", cookLabel:"Bake", extra:"Chill 8 hr",
+   ingredients:[
+     "¾ cup butter, melted",
+     "1½ cups all-purpose flour",
+     "¾ cup pecans, chopped",
+     "8 oz cream cheese, softened",
+     "1 cup powdered sugar",
+     "13 oz Cool Whip, thawed (or homemade whipped cream)",
+     "One 3¾-oz box vanilla instant pudding",
+     "One 3¾-oz box chocolate instant pudding",
+     "3 cups milk",
+     "Extra chopped pecans and chocolate chips for topping (optional)"
+   ],
+   steps:[
+     "Preheat the oven to 375°F.",
+     "In a bowl, mix the butter, flour and pecans. Spread into the bottom of a lightly greased 9 × 13-inch pan. Bake until lightly golden, about 15 minutes, and allow to cool completely.",
+     "In another large bowl, mix the cream cheese, powdered sugar and 1½ cups of the Cool Whip. Spread evenly over the cooled crust.",
+     "Combine the puddings and milk and beat by hand or with a mixer for 2 minutes. Spread over the cream cheese layer.",
+     "Top with the remaining Cool Whip and spread evenly. Sprinkle with pecans and chocolate chips if you choose.",
+     "Refrigerate 8 hours or overnight before serving."
+   ],
+   tip:"Since it needs a night in the fridge, make it the day before your gathering. Dessert is done before the doorbell even rings!"},
   {name:"Team Member 4",  role:"Role / Title", category:"Holiday Cookies"},
   {name:"Team Member 5",  role:"Role / Title", category:"Festive Drink"},
   {name:"Team Member 6",  role:"Role / Title", category:"Breakfast & Brunch"},
@@ -336,6 +398,8 @@ const flourish = (w=160) => `<svg width="${w}" height="14" viewBox="0 0 160 14" 
 const cornerSVG = `<svg viewBox="0 0 30 30" fill="none" stroke="${G}" stroke-width="1.2"><path d="M2 28V8a6 6 0 0 1 6-6h20"/><path d="M6 24V10a4 4 0 0 1 4-4h14"/><circle cx="8" cy="8" r="2" fill="${G}"/></svg>`;
 const corners = () => ["tl","tr","bl","br"].map(k=>`<div class="corner ${k}">${cornerSVG}</div>`).join("");
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const li = x => x.startsWith("# ") ? `<li class="grp">${esc(x.slice(2))}</li>` : `<li>${esc(x)}</li>`;
+const steps = arr => { let k=0; return arr.map(x=> x.startsWith("# ") ? (k=0, li(x)) : `<li data-n="${++k}">${esc(x)}</li>`).join(""); };
 const initials = n => n.split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)?w:w[0]).slice(0,2).join("").toUpperCase();
 
 /* ---------- page layout: 20 pages ---------- */
@@ -387,9 +451,9 @@ function recipePage(c, idx, n){
        (c.joke?`<details class="joke"><summary><b>${esc(c.jokeLabel)}:</b> ${esc(c.joke.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(c.joke.a)}</div></details>`:"");
   const pend = c.placeholder || c.recipePending;
   const ing = pend ? `<ul>${Array.from({length:7},(_,i)=>`<li><span class="ph" style="width:${[80,65,90,55,75,70,60][i]}%;margin:4px 0"></span></li>`).join("")}</ul>`
-                            : `<ul>${c.ingredients.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  const dir = pend ? `<ol>${Array.from({length:4},()=>`<li>${ph(2,[95,70])}</li>`).join("")}</ol>`
-                            : `<ol>${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+                            : `<ul>${c.ingredients.map(li).join("")}</ul>`;
+  const dir = pend ? `<ol>${Array.from({length:4},(_,i)=>`<li data-n="${i+1}">${ph(2,[95,70])}</li>`).join("")}</ol>`
+                            : `<ol>${steps(c.steps)}</ol>`;
   const tip = c.recipePending ? "" : c.placeholder ? `<b>Chef's tip:</b> a secret ingredient or family story will go here&hellip;` : (c.tip?`<b>${esc(c.tipLabel)}:</b> ${esc(c.tip)}`:"");
   const meta = `<span>Serves ${esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}`;
   return `<div class="page paper recipe"><div class="frame"></div>${corners()}
@@ -529,8 +593,8 @@ function openCard(i){
     <div class="meta"><span>Serves ${esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}</div></div>
     <div class="story"><h3 class="sec">${esc(c.name.split(" ")[0])}'s Story</h3>${c.story.map(p=>`<p>${esc(p)}</p>`).join("")}
     ${c.joke?`<details class="joke"><summary><b>${esc(c.jokeLabel)}:</b> ${esc(c.joke.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(c.joke.a)}</div></details>`:""}</div>
-    <div class="mgrid"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${c.ingredients.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="dir"><h3 class="sec">Directions</h3><ol>${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div></div>
+    <div class="mgrid"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${c.ingredients.map(li).join("")}</ul></div>
+    <div class="dir"><h3 class="sec">Directions</h3><ol>${steps(c.steps)}</ol></div></div>
     ${c.tip?`<div class="tip"><b>${esc(c.tipLabel)}:</b> ${esc(c.tip)}</div>`:""}`;
   document.getElementById("mcopy").textContent="Copy recipe";
   modal.hidden=false; modal.querySelector(".mcard").scrollTop=0; document.getElementById("mclose").focus();
@@ -540,7 +604,7 @@ document.getElementById("mclose").onclick=closeCard; document.getElementById("md
 modal.addEventListener("click",e=>{ if(e.target===modal) closeCard(); });
 document.getElementById("mcopy").onclick=async()=>{
   const c=CHEFS[cardIdx]; const btn=document.getElementById("mcopy");
-  const txt=`${c.title}\nFrom ${c.name}, ${c.role}\nServes ${c.serves} | Prep ${c.prep} | ${c.cookLabel} ${c.cook}${c.extra?" | "+c.extra:""}\n\nINGREDIENTS\n${c.ingredients.map(x=>"- "+x).join("\n")}\n\nDIRECTIONS\n${c.steps.map((x,i)=>(i+1)+". "+x).join("\n")}${c.tip?"\n\n"+c.tipLabel+": "+c.tip:""}\n\nOptima Labs Holiday Cookbook`;
+  const txt=`${c.title}\nFrom ${c.name}, ${c.role}\nServes ${c.serves} | Prep ${c.prep} | ${c.cookLabel} ${c.cook}${c.extra?" | "+c.extra:""}\n\nINGREDIENTS\n${c.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return c.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${c.tip?"\n\n"+c.tipLabel+": "+c.tip:""}\n\nOptima Labs Holiday Cookbook`;
   try{ await navigator.clipboard.writeText(txt); btn.textContent="Copied!"; }catch(e){ btn.textContent="Copy not available here"; }
 };
 function zOrder(){ leaves.forEach((L,i)=>{ if(!L.dataset.anim) L.style.zIndex = i<flipped ? i+1 : LEAVES-i+1; }); }
