@@ -552,7 +552,40 @@ const CHEFS = [
      "Cover and refrigerate at least 2 hours before serving. It keeps in the fridge for up to a week."
    ],
    tipLabel:"Wendy's secret", tip:"Simmering the berries in tart cherry juice instead of water gives the sauce a deeper, jewel-red flavor. Make it a few days ahead; it only gets better."},
-  {name:"Team Member 9",  role:"Role / Title", category:"Dessert"},
+  {name:"Jay Stiles", role:"AI Character Builder", category:"Side Dish", placeholder:false,
+   story:[
+     "Jay is our resident AI character builder, the mind behind the AI guides that lead our VR experiences. He brings real people and historical figures to life as AI characters, so teachers can invite them right into their everyday VR activities. A man of many trades with a wonderfully inventive mind, he also builds working gadgets for our VR asset library.",
+     "Jay moved to Alabama along with his friend Dylan, a fellow Optima Labs teammate. He loves trading math jokes with Sarah and will happily dive into a tech conversation with anyone who's game. Sloths and gadgets top his list of favorite things, along with trinkets, knick-knacks, thingamajigs, doo-dads, doohickeys and other similarly themed whatchamacallits. As Jay puts it, \u201cThe horizontal space on my desk loves to display things, and I love to engage in the noble pursuit of admiring them.\u201d Curious, a little mysterious, and kind to his core, Jay is truly one of a kind. Just ask him about 8's sibling, the one who's always drunk and falling over: dang ol' \u221e!"
+   ],
+   joke:{q:"Why was 6 afraid of 7?", a:"Because 7 8 9! (Good thing Jay is Chef No. 9.)"},
+   title:"Grandmother's Cornbread Dressing", serves:"12", prep:"30 min", cook:"45–60 min", cookLabel:"Bake", extra:"Start the day before",
+   ingredients:[
+     "1 (9 × 13-inch) pan cornbread, crumbled",
+     "2 cans cream of chicken soup",
+     "1 can cream of celery soup",
+     "1 large onion, chopped",
+     "4–5 celery stalks, chopped",
+     "½ cup butter",
+     "2 boiled eggs, chopped",
+     "4–6 cups turkey drippings plus chicken broth, as needed",
+     "1–2 tsp sage",
+     "½ tsp salt, or to taste",
+     "1 tsp black pepper, or to taste"
+   ],
+   steps:[
+     "# The Day Before",
+     "Bake one 9 × 13-inch pan of cornbread. Cool, crumble, and cover.",
+     "Chop the onion and celery. Saut\u00e9 in the butter, then refrigerate.",
+     "Boil 2 eggs, chop, and refrigerate.",
+     "# Dressing Day",
+     "Warm the turkey drippings, adding chicken broth if needed.",
+     "In a large bowl, mix the cornbread, soups, saut\u00e9ed onion and celery with butter, chopped eggs, sage, salt and pepper.",
+     "Slowly stir in the warm drippings and broth until the mixture is loose and soupy, not thick.",
+     "Spread into a buttered baking dish.",
+     "Bake at 350°F for 45 to 60 minutes, until golden on top and set in the center."
+   ],
+   tip:"The dressing should go into the oven fairly soupy. And don't add so much sage that it turns green!",
+   credit:"Old-fashioned Southern recipe courtesy of Heather Mangrum, since Jay's family recipe is top secret!"},
   {name:"Team Member 10", role:"Role / Title", category:"Main Course"},
   {name:"Team Member 11", role:"Role / Title", category:"Side Dish"},
   {name:"Team Member 12", role:"Role / Title", category:"Sweet Treat"},
@@ -598,6 +631,8 @@ const bonusHTML = (b, grid, fw) => !b ? "" : `<div class="bonus"><div class="bon
   <div class="${grid}"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${b.ingredients.map(li).join("")}</ul></div><div class="dir"><h3 class="sec">Directions</h3><ol>${steps(b.steps)}</ol></div></div>
   ${b.tip?`<div class="tip"><b>${esc(b.tipLabel||"Chef's tip")}:</b> ${esc(b.tip)}</div>`:""}</div>`;
 const recipeText = r => `${r.title}${r.credit?"\n"+r.credit:""}\n${r.makes?"Makes "+r.makes:"Serves "+r.serves} | Prep ${r.prep} | ${r.cookLabel||"Cook"} ${r.cook}${r.extra?" | "+r.extra:""}\n\nINGREDIENTS\n${r.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return r.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${r.tip?"\n\n"+(r.tipLabel||"Chef's tip")+": "+r.tip:""}`;
+const jokesHTML = c => { const j = Array.isArray(c.joke) ? c.joke : (c.joke ? [c.joke] : []);
+  return j.map((x,k)=>`<details class="joke"><summary><b>${esc(c.jokeLabel)}${j.length>1?" #"+(k+1):""}:</b> ${esc(x.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(x.a)}</div></details>`).join(""); };
 const initials = n => n.split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)?w:w[0]).slice(0,2).join("").toUpperCase();
 
 /* ---------- page layout: 20 pages ---------- */
@@ -646,7 +681,7 @@ function recipePage(c, idx, n){
   const first = c.name.split(" ")[0];
   const story = c.placeholder ? `<span class="ph" style="width:96%"></span><span class="ph" style="width:88%"></span><span class="ph" style="width:60%"></span>`
      : c.story.map(p=>`<p>${esc(p)}</p>`).join("") +
-       (c.joke?`<details class="joke"><summary><b>${esc(c.jokeLabel)}:</b> ${esc(c.joke.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(c.joke.a)}</div></details>`:"");
+       jokesHTML(c);
   const pend = c.placeholder || c.recipePending;
   const ing = pend ? `<ul>${Array.from({length:7},(_,i)=>`<li><span class="ph" style="width:${[80,65,90,55,75,70,60][i]}%;margin:4px 0"></span></li>`).join("")}</ul>`
                             : `<ul>${c.ingredients.map(li).join("")}</ul>`;
@@ -791,7 +826,7 @@ function openCard(i){
     <h2>${esc(c.title)}</h2><div class="flour">${flourish(180)}</div>
     <div class="meta"><span>${c.makes?"Makes "+esc(c.makes):"Serves "+esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}</div>${c.credit?`<div class="credit">${esc(c.credit)}</div>`:""}</div>
     <div class="story"><h3 class="sec">${esc(c.name.split(" ")[0])}'s Story</h3>${c.story.map(p=>`<p>${esc(p)}</p>`).join("")}
-    ${c.joke?`<details class="joke"><summary><b>${esc(c.jokeLabel)}:</b> ${esc(c.joke.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(c.joke.a)}</div></details>`:""}</div>
+    ${jokesHTML(c)}</div>
     <div class="mgrid"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${c.ingredients.map(li).join("")}</ul></div>
     <div class="dir"><h3 class="sec">Directions</h3><ol>${steps(c.steps)}</ol></div></div>
     ${c.tip?`<div class="tip"><b>${esc(c.tipLabel)}:</b> ${esc(c.tip)}</div>`:""}
