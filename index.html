@@ -167,13 +167,19 @@ h3.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .mcard .tip{font-size:21px;margin-top:14px}
 .mactions{display:flex;justify-content:center;gap:10px;margin-top:16px}
 .mactions button{font-family:'Lora',serif;font-size:13px;color:var(--gold2);background:var(--navy2);border:1px solid var(--gold);border-radius:20px;padding:8px 18px;cursor:pointer}
-.mactions button:hover{background:var(--gold);color:var(--navy)}
+.mactions button:hover,.mactions .pdfBtn:hover{background:var(--gold);color:var(--navy)}
+.mactions .pdfBtn{font-family:'Lora',serif;font-size:13px;color:var(--navy);background:var(--gold2);border:1px solid var(--gold);border-radius:20px;padding:8px 18px;text-decoration:none;font-weight:600}
 @media (max-width:640px){.mgrid{grid-template-columns:1fr}.mcard{padding:30px 20px 20px}.mcard h2{font-size:26px}}
 .rtitle{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:23px;line-height:1.1;color:var(--berry);text-align:center;margin-top:10px}
 .flour{display:flex;justify-content:center;margin:3px 0 6px}
 .meta{display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .meta span{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:20px;border:1px solid rgba(196,154,62,.7);color:var(--navy2);background:rgba(255,255,255,.55)}
 .cols{display:flex;gap:16px}
+.bonus{margin-top:18px;padding-top:4px;border-top:1.5px dashed rgba(196,154,62,.6)}
+.bonusTag{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:-15px auto 0;background:var(--navy2);color:var(--gold2);
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 12px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.mcard .bonus{margin-top:26px}.mcard .bonusTag{font-size:12px;padding:5px 16px;margin-top:-17px}.mcard .bonus .rtitle{font-size:28px}
+.credit{text-align:center;font-size:10px;letter-spacing:1px;font-style:italic;color:var(--ink2);margin:-4px 0 10px}
 .cols::-webkit-scrollbar{width:4px}.cols::-webkit-scrollbar-thumb{background:rgba(196,154,62,.5);border-radius:4px}
 .ing{flex:0 0 40%}.dir{flex:1}
 .ing ul{list-style:none}
@@ -250,7 +256,7 @@ nav.ctrl .ind{min-width:130px;text-align:center;color:#e8dcc0;font-size:13px;let
   <button id="bToc" title="Table of contents">&#9776; Contents</button>
 </nav>
 <div class="modal" id="modal" hidden><div class="mcard" role="dialog" aria-modal="true"><button class="mclose" id="mclose" aria-label="Close">&times;</button>
-  <div id="mcontent"></div><div class="mactions"><button id="mcopy">Copy recipe</button><button id="mdone">Back to the book</button></div></div></div>
+  <div id="mcontent"></div><div class="mactions"><a id="mpdf" class="pdfBtn" href="#" download target="_blank" rel="noopener">&#8595; Download PDF</a><button id="mcopy">Copy recipe</button><button id="mdone">Back to the book</button></div></div></div>
 <div class="hint">Tap a page, swipe, or use the &#8592; &#8594; keys to turn pages</div>
 
 <script>
@@ -355,10 +361,171 @@ const CHEFS = [
      "Refrigerate 8 hours or overnight before serving."
    ],
    tip:"Since it needs a night in the fridge, make it the day before your gathering. Dessert is done before the doorbell even rings!"},
-  {name:"Team Member 4",  role:"Role / Title", category:"Holiday Cookies"},
-  {name:"Team Member 5",  role:"Role / Title", category:"Festive Drink"},
-  {name:"Team Member 6",  role:"Role / Title", category:"Breakfast & Brunch"},
-  {name:"Team Member 7",  role:"Role / Title", category:"Soup & Stew"},
+  {name:"Rachel Bezzina", role:"Videographer", category:"Dessert", placeholder:false,
+   story:[
+     "Rachel's happy place is anything warm, cozy, and soft: a fuzzy blanket, a mug of something sweet, and pink as far as the eye can see. (Her Animal Crossing island is rumored to be pink from shore to shore.) As the team's videographer, she has a magical trick up her sleeve: she's created digital clones of our subject matter experts, so they can star in instructional videos and podcasts without ever stepping in front of a camera. Best of all, the clones never ask for a second take.",
+     "At team meetings, Rachel and her partner in pun, Sarah, are the official closing act. Just when everyone thinks the meeting is over, out comes one more dad joke, and the whole team groans happily on the way out."
+   ],
+   joke:{q:"What kind of photos do elves take?", a:"Elfies!"},
+   title:"Pumpkin Cheesecake Bars", serves:"16", prep:"25 min", cook:"45 min", cookLabel:"Bake", extra:"Chill 6 hr",
+   credit:"Recipe by Sam Merritt",
+   ingredients:[
+     "# Graham Cracker Crust",
+     "1½ cups (170 g) graham cracker crumbs",
+     "2 tbsp granulated sugar",
+     "1 tbsp brown sugar, firmly packed",
+     "7 tbsp (100 g) salted butter, melted",
+     "# Cheesecake",
+     "24 oz (680 g) cream cheese, softened",
+     "¾ cup (150 g) granulated sugar",
+     "¼ cup (50 g) light brown sugar, firmly packed",
+     "½ cup (113 g) sour cream",
+     "1 tsp vanilla extract",
+     "3 large eggs, lightly beaten",
+     "# Pumpkin Swirl",
+     "⅔ cup (168 g) canned pumpkin",
+     "1½ tsp pumpkin spice"
+   ],
+   steps:[
+     "# Crust",
+     "Preheat the oven to 325°F (160°C). Line a 9 × 9-inch baking pan with parchment paper (optional, but it helps prevent cracks and makes slicing easier).",
+     "Stir together the graham cracker crumbs and both sugars. Add the melted butter and stir until it looks like wet sand. Press evenly into the bottom of the pan and set aside. Don't bake it yet.",
+     "# Cheesecake",
+     "Beat the cream cheese, granulated sugar and brown sugar with an electric mixer on medium speed until smooth and creamy, with no lumps.",
+     "Mix in the sour cream and vanilla until combined.",
+     "On low speed, add the eggs one at a time, mixing just until each is combined. Scrape the sides and bottom of the bowl so the batter is even.",
+     "# Pumpkin Swirl & Bake",
+     "Scoop about 1½ cups of the cheesecake batter into a separate bowl and stir in the pumpkin and pumpkin spice.",
+     "Alternate dollops of the plain and pumpkin batters over the crust, then swirl them together with a knife.",
+     "Bake at 325°F for 40–45 minutes, until mostly set but the center is still slightly jiggly.",
+     "Cool to room temperature, then refrigerate at least 6 hours (overnight is best) before cutting into bars."
+   ],
+   tip:"No water bath needed! Store the bars covered in the fridge for up to 5 days, or freeze them for several months. Using a glass or ceramic pan? It may need longer, so start checking at 45 minutes."},
+  {name:"Heather Mangrum", role:"Experience Creator", category:"Bread & Baking", placeholder:false,
+   story:[
+     "Heather is the team's experience creator, building VR field trips so immersive that students forget they never left the classroom. Need to play Jumanji in the rainforest or explore mythology under the ocean before lunch? Heather has a trip for that. She's also our resident song generator, cooking up custom tunes that add a little extra fun to team meetings.",
+     "At home, her four kids are growing faster than her sourdough starter, and that's saying something. Movie night is a full production, with every holiday film paired with its own themed snacks and dinner menu. Her two dogs keep watch, while her cat has taken on a special project: teaching the family Aussie how to be a cat. Early reports say the Aussie is a very good student."
+   ],
+   joke:{q:"Why did the snowman hire a therapist?", a:"He was having a meltdown!"},
+   title:"Salted Honey Butter Dinner Rolls", makes:"12 rolls", prep:"20 min", cook:"25–28 min", cookLabel:"Bake", extra:"Rise 1½–2¼ hr",
+   ingredients:[
+     "# Dough",
+     "½ cup warm milk",
+     "½ cup warm water",
+     "1 packet instant dry yeast (2¼ tsp)",
+     "¼ cup honey",
+     "2 large eggs",
+     "500 g flour (about 4 cups; bread flour preferred)",
+     "1 tsp salt",
+     "5 tbsp unsalted butter, softened",
+     "# Egg Wash",
+     "1 egg",
+     "1 tbsp milk",
+     "# Honey Butter Topping",
+     "3 tbsp melted butter",
+     "2 tbsp honey",
+     "Flaky sea salt"
+   ],
+   steps:[
+     "Mix the warm milk, warm water, yeast, honey, eggs, flour and salt. Knead with a dough hook 10 to 15 minutes, until smooth.",
+     "Add the softened butter 1 tablespoon at a time. Knead until fully incorporated and stretchy.",
+     "Place in a greased bowl, cover, and let rise 60 to 90 minutes, until doubled.",
+     "Divide into 12 pieces (about 80 g each). Shape into smooth balls and place on a lined baking sheet or in a greased 9 × 13-inch dish.",
+     "Cover and let rise 30 to 45 minutes, until puffy.",
+     "Whisk the egg and milk, brush over the rolls, and bake at 350°F for 25 to 28 minutes, until golden.",
+     "Stir together the melted butter and honey, brush over the warm rolls, and sprinkle with flaky sea salt."
+   ],
+   tipLabel:"Baker's tip", tip:"Keep liquids warm, not hot (about 100–110°F), and don't rush the rise for the fluffiest rolls. Best served warm and shared with people you love."},
+  {name:"Heather Duley", role:"French Course & VR Creator · VR Coach", category:"Side Dish", placeholder:false,
+   story:[
+     "Bonjour from rural Mississippi! On Heather's farm the mornings start early, and somewhere between the chores she's dreaming up new ways to make French magnifique for young learners. As our resident French expert, she builds web-based games that have elementary students counting, greeting and giggling en fran\u00e7ais. These days she's also a VR coach for our independent schools, helping their VR labs fill up with activities students can't wait to try.",
+     "Heather's heart is as big as her farm. With one grandbaby here, a second on the way, and her youngest about to wrap up middle school, her table is always full, and there's always room for one more. She's the first to lend a hand or give her time to anyone in need, which might be why her sweet potato souffl\u00e9 tastes like a warm hug."
+   ],
+   joke:{q:"How do you read a book about plants?", a:"Leaf through it!"},
+   title:"Sweet Potato Souffl\u00e9", serves:"10", prep:"25 min", cook:"30–35 min", cookLabel:"Bake", extra:"Boil 15–25 min",
+   ingredients:[
+     "# Sweet Potato Filling",
+     "3 lb sweet potatoes (2½–3½ lb), peeled and cubed",
+     "2 large eggs, beaten",
+     "½ cup granulated white sugar",
+     "¼ cup unsalted butter, softened (or melted)",
+     "½ cup milk (or half-and-half)",
+     "1 tsp vanilla extract",
+     "½ tsp salt",
+     "# Brown Sugar & Pecan Topping",
+     "½ cup packed brown sugar",
+     "¾ cup chopped pecans",
+     "⅓ cup all-purpose flour",
+     "3 tbsp butter, melted or softened"
+   ],
+   steps:[
+     "Place the cubed sweet potatoes in a pot and cover with water. Boil 15 to 25 minutes, until fork-tender. Drain well and let cool slightly.",
+     "Preheat the oven to 350°F (175°C) and grease a 9 × 13-inch or 2-quart baking dish with butter.",
+     "Mash the sweet potatoes until smooth. Stir in the butter, sugar, milk, vanilla and salt. Mix in the beaten eggs until combined, then spread into the baking dish.",
+     "Stir together the brown sugar, flour and butter until crumbly. Fold in the pecans and sprinkle evenly over the sweet potatoes.",
+     "Bake uncovered for 30 to 35 minutes, until the topping is golden brown and the center is set. Let cool 10 minutes before serving."
+   ],
+   tip:"Give it those 10 minutes to cool before serving. The center finishes setting, and every scoop holds together under that crunchy pecan topping.",
+   heldBonus:{ /* saved for the end-of-book bonus section; not shown yet */
+     title:"Caramel Macchiato Cheesecake", serves:"12", prep:"25 min", cook:"1 hr 5 min", cookLabel:"Bake", extra:"Chill 8 hr",
+     ingredients:[
+       "# Crust",
+       "2 cups graham cracker crumbs",
+       "½ cup butter, melted",
+       "2 tbsp white sugar",
+       "# Filling",
+       "Three 8-oz packages cream cheese, softened",
+       "1 cup white sugar",
+       "3 eggs",
+       "One 8-oz container sour cream",
+       "¼ cup brewed espresso or strong coffee",
+       "2 tsp vanilla extract",
+       "# Topping",
+       "Pressurized whipped cream",
+       "Caramel ice cream topping"
+     ],
+     steps:[
+       "Preheat the oven to 350°F (175°C). Lightly coat a 9-inch springform pan with nonstick cooking spray.",
+       "Mix the graham cracker crumbs, melted butter and 2 tablespoons sugar until well combined. Press into the bottom of the pan and 1 inch up the sides. Bake 8 minutes, then cool on a wire rack.",
+       "Reduce the oven temperature to 325°F (165°C).",
+       "Beat the cream cheese with an electric mixer until fluffy. Gradually add 1 cup sugar, beating until blended. Add the eggs one at a time, beating well after each. Stir in the sour cream, espresso and vanilla. Pour into the cooled crust.",
+       "Bake 1 hour 5 minutes. Turn the oven off, open the door partway, and let the cheesecake rest inside 15 minutes more. Remove, run a knife around the edges, and cool on a wire rack to room temperature. Cover with plastic wrap and chill 8 hours.",
+       "Cut into wedges and garnish each slice with whipped cream and caramel sauce."
+     ]
+   }},
+  {name:"Sydney Carter", role:"VR Location Developer", category:"Dessert", placeholder:false,
+   story:[
+     "Step into one of Sydney's VR locations and you might forget you ever put on a headset. As our resident location developer, she builds wondrous, imaginative worlds and spares no detail, from the flicker of a lantern to the dust dancing in a sunbeam. Her immersive environments set the stage for the experiential field trips our team creates, and she takes pride in making every one feel real.",
+     "Off the clock, Sydney is all about comfy. Her collection of cats keeps growing, because the cat distribution system knows she'll never say no. She's happily lost in fantasy worlds, Avatar, Marvel, and KPop Demon Hunters, a fandom she proudly shares with Rachel. The way to her heart? Holiday scents, chocolate, and coffee, which makes her family's traditional Peppermint Pie the perfect fit."
+   ],
+   joke:{q:"Why did the cat get hired at the bakery?", a:"He'd been making biscuits for years!"},
+   title:"Peppermint Pie", serves:"8", prep:"20 min", cook:"10–12 min", cookLabel:"Bake", extra:"Chill 30 min",
+   ingredients:[
+     "# Oreo Pie Crust",
+     "24 Oreo cookies",
+     "5 tbsp butter, melted",
+     "# Pie Filling",
+     "1 carton (½ gallon) peppermint ice cream (Sydney uses Blue Bell)",
+     "Extra Creamy Cool Whip",
+     "Extra Oreos or crushed peppermints for garnish (optional)",
+     "Chocolate syrup for serving (optional)"
+   ],
+   steps:[
+     "# Oreo Pie Crust",
+     "Preheat the oven to 350°F.",
+     "Add the whole Oreo cookies to a food processor and pulse into fine crumbs.",
+     "Pour the crumbs into a bowl and stir in the melted butter.",
+     "Press the mixture evenly and firmly into the bottom and up the sides of a 9-inch pie dish.",
+     "Bake for 10 to 12 minutes.",
+     "Set aside to cool. Once completely cool, chill in the fridge for about 30 minutes.",
+     "# Pie Filling",
+     "Leave the peppermint ice cream out to soften for about 10 minutes.",
+     "Spoon the whole carton of ice cream into the chilled Oreo crust and smooth the top.",
+     "Cover the entire top of the pie with Extra Creamy Cool Whip.",
+     "Garnish with crushed peppermints or extra Oreo crumbles.",
+     "Drizzle with chocolate syrup and serve."
+   ],
+   tipLabel:"Family tradition", tip:"This pie is a holiday must in Sydney's family. Making it ahead? Pop the finished pie in the freezer until firm, then let it sit a few minutes before slicing."},
   {name:"Team Member 8",  role:"Role / Title", category:"Bread & Baking"},
   {name:"Team Member 9",  role:"Role / Title", category:"Dessert"},
   {name:"Team Member 10", role:"Role / Title", category:"Main Course"},
@@ -367,7 +534,7 @@ const CHEFS = [
   {name:"Team Member 13", role:"Role / Title", category:"Appetizer"}
 ].map(c => Object.assign({
   placeholder:true, photo:null,
-  story:[], joke:null, jokeLabel:"Dad joke", recipePending:false, cookLabel:"Cook", extra:"", tipLabel:"Chef's tip", title:"Recipe Coming Soon", serves:"—", prep:"—", cook:"—",
+  story:[], joke:null, credit:"", makes:"", bonus:null, jokeLabel:"Dad joke", recipePending:false, cookLabel:"Cook", extra:"", tipLabel:"Chef's tip", title:"Recipe Coming Soon", serves:"—", prep:"—", cook:"—",
   ingredients:[], steps:[], tip:""
 }, c));
 
@@ -400,6 +567,12 @@ const corners = () => ["tl","tr","bl","br"].map(k=>`<div class="corner ${k}">${c
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const li = x => x.startsWith("# ") ? `<li class="grp">${esc(x.slice(2))}</li>` : `<li>${esc(x)}</li>`;
 const steps = arr => { let k=0; return arr.map(x=> x.startsWith("# ") ? (k=0, li(x)) : `<li data-n="${++k}">${esc(x)}</li>`).join(""); };
+const metaHTML = r => `<span>${r.makes?"Makes "+esc(r.makes):"Serves "+esc(r.serves)}</span><span>Prep ${esc(r.prep)}</span><span>${esc(r.cookLabel||"Cook")} ${esc(r.cook)}</span>${r.extra?`<span>${esc(r.extra)}</span>`:""}`;
+const bonusHTML = (b, grid, fw) => !b ? "" : `<div class="bonus"><div class="bonusTag">${ICON.star(11,"#e6c574")} Bonus Recipe ${ICON.star(11,"#e6c574")}</div>
+  <h2 class="rtitle">${esc(b.title)}</h2><div class="flour">${flourish(fw)}</div><div class="meta">${metaHTML(b)}</div>${b.credit?`<div class="credit">${esc(b.credit)}</div>`:""}
+  <div class="${grid}"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${b.ingredients.map(li).join("")}</ul></div><div class="dir"><h3 class="sec">Directions</h3><ol>${steps(b.steps)}</ol></div></div>
+  ${b.tip?`<div class="tip"><b>${esc(b.tipLabel||"Chef's tip")}:</b> ${esc(b.tip)}</div>`:""}</div>`;
+const recipeText = r => `${r.title}${r.credit?"\n"+r.credit:""}\n${r.makes?"Makes "+r.makes:"Serves "+r.serves} | Prep ${r.prep} | ${r.cookLabel||"Cook"} ${r.cook}${r.extra?" | "+r.extra:""}\n\nINGREDIENTS\n${r.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return r.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${r.tip?"\n\n"+(r.tipLabel||"Chef's tip")+": "+r.tip:""}`;
 const initials = n => n.split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)?w:w[0]).slice(0,2).join("").toUpperCase();
 
 /* ---------- page layout: 20 pages ---------- */
@@ -455,7 +628,7 @@ function recipePage(c, idx, n){
   const dir = pend ? `<ol>${Array.from({length:4},(_,i)=>`<li data-n="${i+1}">${ph(2,[95,70])}</li>`).join("")}</ol>`
                             : `<ol>${steps(c.steps)}</ol>`;
   const tip = c.recipePending ? "" : c.placeholder ? `<b>Chef's tip:</b> a secret ingredient or family story will go here&hellip;` : (c.tip?`<b>${esc(c.tipLabel)}:</b> ${esc(c.tip)}`:"");
-  const meta = `<span>Serves ${esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}`;
+  const meta = `<span>${c.makes?"Makes "+esc(c.makes):"Serves "+esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}`;
   return `<div class="page paper recipe"><div class="frame"></div>${corners()}
     <div class="rhead"><span class="no">Chef No. ${idx+1}</span><span class="cat">${ic}${esc(c.category)}</span></div>
     <div class="chef"><div class="mono">${mono}</div><div><div class="cname">${esc(c.name)}</div><div class="crole">${esc(c.role)}</div></div>
@@ -465,9 +638,10 @@ function recipePage(c, idx, n){
       ${c.placeholder?`<div class="stampWrap"><div class="stamp">Recipe Coming Soon!</div></div>`:`<h2 class="rtitle">${esc(c.title)}</h2>`}
       ${c.recipePending?`<div class="stampWrap" style="margin-top:6px"><div class="stamp" style="font-size:20px">Recipe Coming Soon!</div></div>`:""}
       <div class="flour">${flourish(150)}</div>
-      <div class="meta">${meta}</div>
+      <div class="meta">${meta}</div>${c.credit?`<div class="credit">${esc(c.credit)}</div>`:""}
       <div class="cols"><div class="ing"><h3 class="sec">Ingredients</h3>${ing}</div><div class="dir"><h3 class="sec">Directions</h3>${dir}</div></div>
       ${tip?`<div class="tip">${tip}</div>`:""}
+      ${bonusHTML(c.bonus,"cols",150)}
     </div>
     <div class="moreHint">scroll for more &#8595;</div>
     ${folio(n)}</div>`;
@@ -590,13 +764,16 @@ function openCard(i){
   const c=CHEFS[i]; cardIdx=i;
   document.getElementById("mcontent").innerHTML = `<div class="mhead"><div class="mchef">Chef No. ${i+1} &middot; ${esc(c.name)} &middot; ${esc(c.role)}</div>
     <h2>${esc(c.title)}</h2><div class="flour">${flourish(180)}</div>
-    <div class="meta"><span>Serves ${esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}</div></div>
+    <div class="meta"><span>${c.makes?"Makes "+esc(c.makes):"Serves "+esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}</div>${c.credit?`<div class="credit">${esc(c.credit)}</div>`:""}</div>
     <div class="story"><h3 class="sec">${esc(c.name.split(" ")[0])}'s Story</h3>${c.story.map(p=>`<p>${esc(p)}</p>`).join("")}
     ${c.joke?`<details class="joke"><summary><b>${esc(c.jokeLabel)}:</b> ${esc(c.joke.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(c.joke.a)}</div></details>`:""}</div>
     <div class="mgrid"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${c.ingredients.map(li).join("")}</ul></div>
     <div class="dir"><h3 class="sec">Directions</h3><ol>${steps(c.steps)}</ol></div></div>
-    ${c.tip?`<div class="tip"><b>${esc(c.tipLabel)}:</b> ${esc(c.tip)}</div>`:""}`;
+    ${c.tip?`<div class="tip"><b>${esc(c.tipLabel)}:</b> ${esc(c.tip)}</div>`:""}
+    ${bonusHTML(c.bonus,"mgrid",180)}`;
   document.getElementById("mcopy").textContent="Copy recipe";
+  const pdf=`recipes/chef-${String(i+1).padStart(2,"0")}-${c.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}.pdf`;
+  const pa=document.getElementById("mpdf"); pa.href=pdf; pa.setAttribute("download", pdf.split("/")[1]);
   modal.hidden=false; modal.querySelector(".mcard").scrollTop=0; document.getElementById("mclose").focus();
 }
 function closeCard(){ modal.hidden=true; cardIdx=null; }
@@ -604,7 +781,7 @@ document.getElementById("mclose").onclick=closeCard; document.getElementById("md
 modal.addEventListener("click",e=>{ if(e.target===modal) closeCard(); });
 document.getElementById("mcopy").onclick=async()=>{
   const c=CHEFS[cardIdx]; const btn=document.getElementById("mcopy");
-  const txt=`${c.title}\nFrom ${c.name}, ${c.role}\nServes ${c.serves} | Prep ${c.prep} | ${c.cookLabel} ${c.cook}${c.extra?" | "+c.extra:""}\n\nINGREDIENTS\n${c.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return c.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${c.tip?"\n\n"+c.tipLabel+": "+c.tip:""}\n\nOptima Labs Holiday Cookbook`;
+  const txt=`${c.title}\nFrom ${c.name}, ${c.role}${c.credit?"\n"+c.credit:""}\n${c.makes?"Makes "+c.makes:"Serves "+c.serves} | Prep ${c.prep} | ${c.cookLabel} ${c.cook}${c.extra?" | "+c.extra:""}\n\nINGREDIENTS\n${c.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return c.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${c.tip?"\n\n"+c.tipLabel+": "+c.tip:""}${c.bonus?"\n\n\nBONUS RECIPE\n"+recipeText(c.bonus):""}\n\nOptima Labs Holiday Cookbook`;
   try{ await navigator.clipboard.writeText(txt); btn.textContent="Copied!"; }catch(e){ btn.textContent="Copy not available here"; }
 };
 function zOrder(){ leaves.forEach((L,i)=>{ if(!L.dataset.anim) L.style.zIndex = i<flipped ? i+1 : LEAVES-i+1; }); }
