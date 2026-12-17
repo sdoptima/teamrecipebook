@@ -179,6 +179,7 @@ h3.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .bonusTag{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:-15px auto 0;background:var(--navy2);color:var(--gold2);
   font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 12px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .mcard .bonus{margin-top:26px}.mcard .bonusTag{font-size:12px;padding:5px 16px;margin-top:-17px}.mcard .bonus .rtitle{font-size:28px}
+.credit a{color:var(--navy2);text-decoration:underline;text-decoration-color:var(--gold)}
 .credit{text-align:center;font-size:10px;letter-spacing:1px;font-style:italic;color:var(--ink2);margin:-4px 0 10px}
 .cols::-webkit-scrollbar{width:4px}.cols::-webkit-scrollbar-thumb{background:rgba(196,154,62,.5);border-radius:4px}
 .ing{flex:0 0 40%}.dir{flex:1}
@@ -268,8 +269,8 @@ nav.ctrl .ind{min-width:130px;text-align:center;color:#e8dcc0;font-size:13px;let
 const CHEFS = [
   {name:"Jessica Bergel", role:"ELA VR / Curriculum Developer", category:"Dessert", placeholder:false,
    story:[
-     "Every morning in sunny Florida, Jessica brews a cup of coffee strong enough to make her Italian nonna proud, slips on her VR headset, and steps right into the pages of a book. One day she's leading students across a misty moor; the next she's building a library where the novels politely argue over who gets checked out first.",
-     "By evening the real adventure begins. Her three boys crowd the kitchen, the dogs 'help' by sweeping up every fallen crumb, and the cats supervise from the top of the fridge like tiny food critics. Her husband insists the house smells better than any bakery in Rome, and when the pumpkin swirl cheesecake comes out of the oven, everyone begs for a sequel."
+     "Every morning in sunny Florida, Jessica slips on her VR headset and steps right into the pages of a book. One day she's leading students across a misty moor; the next she's building a library where the novels politely argue over who gets checked out first. She especially loves building web-based adventures around \u201cbanned\u201d books, inviting students to explore those stories for themselves. In her off hours, you can find her teaching college students and sharing her love of grammar and books.",
+     "By evening the real adventure begins. Jessica pours a cup of coffee strong enough to make her Italian nonna proud, and the kitchen comes alive. Her three boys crowd the counter, the dogs 'help' by sweeping up every fallen crumb, and the cats supervise from the top of the fridge like tiny food critics. Her husband insists the house smells better than any bakery in Rome, and when the pumpkin swirl cheesecake comes out of the oven, everyone begs for a sequel."
    ],
    joke:{q:"What does a thesaurus eat for breakfast?", a:"A synonym roll!"},
    title:"Pumpkin Swirl Cheesecake", serves:"12", prep:"30 min", cook:"1 hr 15 min", cookLabel:"Bake", extra:"Cool 3¾ hr",
@@ -334,8 +335,8 @@ const CHEFS = [
    tip:"Yorkshire pudding was traditionally baked right under the roast to catch the drippings. Today it bakes in its own hot pan, so serve it straight from the dish in place of the usual potatoes or bread."},
   {name:"Tina Shang", role:"Director of Emerging Technology & Product Innovation", category:"Dessert", placeholder:false,
    story:[
-     "Tina's corner of the world looks like a page from a storybook: a teacup that never seems to run dry, a jungle of happy houseplants, and a tall stack of novels patiently waiting their turn. As Director of Emerging Technology & Product Innovation, she spends her days dreaming up what's next, as well as wearing many hats in the company, making her a valuable director. To all of us, she's lovingly known as Momma Tina.",
-     "At home, her herd of Aussiedoodles keeps everyone (and everything) neatly rounded up, while a few cats watch from the windowsill and wonder why the dogs work so hard. Somewhere between her many hobbies, Tina layers up a pan of Chocolate Lush, a dessert that disappears faster than the last chapter of a really good book."
+     "Tina's corner of the world looks like a page from a storybook: a teacup that never seems to run dry, a jungle of happy houseplants, and a tall stack of novels patiently waiting their turn. As Director of Emerging Technology & Product Innovation, she spends her days dreaming up what's next, as well as wearing many hats in the company, making her a valuable director. Lately, that means dreaming up creative ways to build coursework that moves our products out of Canvas, a platform she cheerfully admits she despises. To all of us, she's lovingly known as Momma Tina.",
+     "At home, her herd of Aussiedoodles keeps her flock of children neatly rounded up. Most of the kids still live at home while two have flown the nest, so the dogs never run short on work, and a few cats watch from the windowsill wondering why the dogs try so hard. Somewhere between her many hobbies, Tina layers up a pan of Chocolate Lush, a dessert that disappears faster than the last chapter of a really good book."
    ],
    jokeLabel:"Bookish joke",
    joke:{q:"What's the golden rule of Tina's book club?", a:"Reading the book is optional; finishing the wine or tea is mandatory."},
@@ -404,7 +405,7 @@ const CHEFS = [
   {name:"Heather Mangrum", role:"Experience Creator", category:"Bread & Baking", placeholder:false,
    story:[
      "Heather is the team's experience creator, building VR field trips so immersive that students forget they never left the classroom. Need to play Jumanji in the rainforest or explore mythology under the ocean before lunch? Heather has a trip for that. She's also our resident song generator, cooking up custom tunes that add a little extra fun to team meetings.",
-     "At home, her four kids are growing faster than her sourdough starter, and that's saying something. Movie night is a full production, with every holiday film paired with its own themed snacks and dinner menu. Her two dogs keep watch, while her cat has taken on a special project: teaching the family Aussie how to be a cat. Early reports say the Aussie is a very good student."
+     "At home, her four kids are growing faster than her sourdough starter, and that's saying something. Her home always smells of fresh-baked goods, and a walk through her space feels warm, cozy, cute, and wonderfully vintage. Movie night is a full production, with every holiday film paired with its own themed snacks and dinner menu, and after the credits roll, she and her husband often team up for some computer gaming. Her two dogs keep watch, while her cat has taken on a special project: teaching the family Aussie how to be a cat. Early reports say the Aussie is a very good student."
    ],
    joke:{q:"Why did the snowman hire a therapist?", a:"He was having a meltdown!"},
    title:"Salted Honey Butter Dinner Rolls", makes:"12 rolls", prep:"20 min", cook:"25–28 min", cookLabel:"Bake", extra:"Rise 1½–2¼ hr",
@@ -586,13 +587,102 @@ const CHEFS = [
    ],
    tip:"The dressing should go into the oven fairly soupy. And don't add so much sage that it turns green!",
    credit:"Old-fashioned Southern recipe courtesy of Heather Mangrum, since Jay's family recipe is top secret!"},
-  {name:"Team Member 10", role:"Role / Title", category:"Main Course"},
-  {name:"Team Member 11", role:"Role / Title", category:"Side Dish"},
+  {name:"Jonathan Olson", role:"History SME · SME Team Lead", category:"Side Dish", placeholder:false,
+   story:[
+     "Every great history lesson needs a grand finale, and Jonathan makes sure ours go out with a bang. As our resident History SME and leader of the SME team, he builds history experiences that include, or end with, something blowing up, which is how he earned the name Dr. Kaboom. Dylan loves to razz him about being \u201cold,\u201d even though he's close in age to several teammates. Jonathan is forever hunting for gaps of time to build between all the meetings Vince keeps adding him to. Through it all, he stays positive and upbeat.",
+     "At home in Tampa with his wife and their gaggle of kids, Jonathan can be found chaperoning school events or tackling DIY projects around the house. He's a fantastic trivia partner and a wonderfully supportive dad. Holiday decorating may earn a groan or two, but he powers through to see his family smile. And on trips to visit family, he makes sure there's always a stop at a historic site along the way."
+   ],
+   joke:{q:"Would a dragon ever explode?", a:"Never. But a dino might!"},
+   title:"Sweet Potato Casserole", serves:"8", prep:"30 min", cook:"30 min", cookLabel:"Bake",
+   credit:"Recipe by Catalina Castravet", creditUrl:"https://sweetandsavorymeals.com/wprm_print/sweet-potato-casserole",
+   ingredients:[
+     "# For the Potatoes",
+     "3 lb sweet potatoes, peeled and diced",
+     "½ cup brown sugar",
+     "1 cup pecans, chopped and toasted",
+     "2 large eggs, lightly beaten",
+     "½ cup milk, room temperature",
+     "¼ cup unsalted butter, melted",
+     "1 tsp vanilla extract",
+     "1 tsp cinnamon",
+     "1 tsp nutmeg",
+     "½ tsp salt",
+     "# Cinnamon Filling",
+     "6 tbsp unsalted butter, softened",
+     "1 tbsp cinnamon",
+     "1 cup all-purpose flour",
+     "1 cup packed brown sugar",
+     "# Pecan Topping",
+     "1 cup pecans, toasted and chopped",
+     "2 tbsp all-purpose flour",
+     "2 tbsp brown sugar",
+     "¼ cup unsalted butter, melted",
+     "1½ cups mini marshmallows"
+   ],
+   steps:[
+     "# Get Ready",
+     "Preheat the oven to 350°F. Butter or spray a 9 × 13-inch baking dish.",
+     "Spread all 2 cups of pecans on a baking sheet and toast for a few minutes, watching closely so they don't burn. Cool and roughly chop. Half goes in the potatoes and half in the topping.",
+     "# Sweet Potatoes",
+     "Place the cubed sweet potatoes in a Dutch oven or large saucepan, cover with water and boil about 15 minutes, until fork-tender. Drain, mash and let cool a bit.",
+     "Stir the slightly cooled mash together with the brown sugar, melted butter, 1 cup pecans, eggs, milk, vanilla, cinnamon, nutmeg and salt until smooth.",
+     "# Filling & Topping",
+     "While the potatoes cook, use a fork to mix the softened butter, flour, brown sugar and cinnamon for the cinnamon filling until soft crumbs form.",
+     "For the pecan topping, stir together the pecans, flour, brown sugar and melted butter. Save the marshmallows for later.",
+     "# Assemble & Bake",
+     "Spread half of the sweet potatoes in the dish, smooth the top, and sprinkle with half of the cinnamon filling.",
+     "Add the rest of the sweet potatoes and smooth the top. Sprinkle on the pecan topping, then the marshmallows (if using), then the remaining cinnamon filling.",
+     "Bake 30 minutes, until hot and the topping has browned. If the marshmallows brown too fast, loosely cover with foil sprayed with baking spray, greased side down, without touching the toppings. Serve warm."
+   ],
+   tip:"For a casserole that's never runny, drain and cool the potatoes well, then let it rest uncovered 10 to 20 minutes before serving. Making it ahead? Keep the filling and topping separate in the fridge and take it out 30 minutes before baking. It's ready at 165°F."},
+  {name:"Ryan Walker", role:"Science SME", category:"Dessert", placeholder:false,
+   story:[
+     "Ryan is our resident Science SME, and when he isn't working with us on contract, he's a professor and the go-to VR expert at MSU. He loves building immersive experiences that let students ride along with the water cycle, zoom in on molecules, or take a stroll through the solar system. To Ryan, the sky is the limit and anything is possible with a little imagination, so he arrives at every meeting with a stack of grand ideas while Jonathan works to keep him grounded. Fittingly, he started his adult life as a botanist before growing into a career in education.",
+     "Ryan lives in Mississippi with his wife and two daughters, who are growing like weeds (a botanist would know). He loves taking the family on adventures in their RV, but no matter where they park, you can still find him in his headset. Spot him by his fun socks, and win him over with anything chocolate, which is why his holiday pick is a chocolate pecan pie with a cold glass of eggnog on the side."
+   ],
+   joke:{q:"Just when you thought food couldn't call you on the phone\u2026", a:"Boom, onion rings!"},
+   title:"Chocolate Pecan Pie with Eggnog", serves:"8", prep:"25 min", cook:"55–65 min", cookLabel:"Bake", extra:"Chill 3 hr",
+   ingredients:[
+     "# Chocolate Pecan Pie",
+     "1 unbaked 9-inch deep-dish pie crust",
+     "1 cup semisweet chocolate chips",
+     "1½ cups pecan halves",
+     "1 cup light corn syrup",
+     "¾ cup packed brown sugar",
+     "3 large eggs",
+     "¼ cup butter, melted",
+     "1 tsp vanilla extract",
+     "¼ tsp salt",
+     "# Homemade Eggnog",
+     "4 large egg yolks",
+     "⅓ cup sugar",
+     "2 cups whole milk",
+     "1 cup heavy cream",
+     "½ tsp ground nutmeg, plus more for topping",
+     "¼ tsp ground cinnamon",
+     "Pinch of salt",
+     "1 tsp vanilla extract"
+   ],
+   steps:[
+     "# Homemade Eggnog (make it first)",
+     "Whisk the egg yolks and sugar in a bowl until pale and thick.",
+     "In a saucepan, heat the milk, cream, nutmeg, cinnamon and salt over medium heat until steaming but not boiling.",
+     "Slowly whisk about 1 cup of the hot milk into the yolks to warm them, then pour the yolk mixture back into the pan.",
+     "Cook over medium-low heat, stirring constantly, until slightly thickened and it coats the back of a spoon (160°F), about 5 minutes. Don't let it boil.",
+     "Remove from the heat, stir in the vanilla, and strain into a pitcher. Cover and chill at least 3 hours. Serve with a sprinkle of nutmeg.",
+     "# Chocolate Pecan Pie",
+     "Preheat the oven to 350°F. Fit the crust into a 9-inch pie plate and crimp the edges.",
+     "Scatter the chocolate chips and pecans evenly over the bottom of the crust.",
+     "Whisk together the corn syrup, brown sugar, eggs, melted butter, vanilla and salt until smooth. Pour over the pecans and chocolate.",
+     "Bake 55 to 65 minutes, until the edges are set and the center has just a slight jiggle. If the crust browns too quickly, cover the edges with foil.",
+     "Cool on a wire rack at least 2 hours before slicing."
+   ],
+   tip:"Make the eggnog the night before so it's cold and creamy when the pie comes out. A slice of chocolate pecan pie with a frosty glass of eggnog is worth driving the RV home for!"},
   {name:"Team Member 12", role:"Role / Title", category:"Sweet Treat"},
   {name:"Team Member 13", role:"Role / Title", category:"Appetizer"}
 ].map(c => Object.assign({
   placeholder:true, photo:null,
-  story:[], joke:null, credit:"", makes:"", bonus:null, jokeLabel:"Dad joke", recipePending:false, cookLabel:"Cook", extra:"", tipLabel:"Chef's tip", title:"Recipe Coming Soon", serves:"—", prep:"—", cook:"—",
+  story:[], joke:null, credit:"", creditUrl:"", makes:"", bonus:null, jokeLabel:"Dad joke", recipePending:false, cookLabel:"Cook", extra:"", tipLabel:"Chef's tip", title:"Recipe Coming Soon", serves:"—", prep:"—", cook:"—",
   ingredients:[], steps:[], tip:""
 }, c));
 
@@ -627,12 +717,13 @@ const li = x => x.startsWith("# ") ? `<li class="grp">${esc(x.slice(2))}</li>` :
 const steps = arr => { let k=0; return arr.map(x=> x.startsWith("# ") ? (k=0, li(x)) : `<li data-n="${++k}">${esc(x)}</li>`).join(""); };
 const metaHTML = r => `<span>${r.makes?"Makes "+esc(r.makes):"Serves "+esc(r.serves)}</span><span>Prep ${esc(r.prep)}</span><span>${esc(r.cookLabel||"Cook")} ${esc(r.cook)}</span>${r.extra?`<span>${esc(r.extra)}</span>`:""}`;
 const bonusHTML = (b, grid, fw) => !b ? "" : `<div class="bonus"><div class="bonusTag">${ICON.star(11,"#e6c574")} Bonus Recipe ${ICON.star(11,"#e6c574")}</div>
-  <h2 class="rtitle">${esc(b.title)}</h2><div class="flour">${flourish(fw)}</div><div class="meta">${metaHTML(b)}</div>${b.credit?`<div class="credit">${esc(b.credit)}</div>`:""}
+  <h2 class="rtitle">${esc(b.title)}</h2><div class="flour">${flourish(fw)}</div><div class="meta">${metaHTML(b)}</div>${b.credit?creditHTML(b):""}
   <div class="${grid}"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${b.ingredients.map(li).join("")}</ul></div><div class="dir"><h3 class="sec">Directions</h3><ol>${steps(b.steps)}</ol></div></div>
   ${b.tip?`<div class="tip"><b>${esc(b.tipLabel||"Chef's tip")}:</b> ${esc(b.tip)}</div>`:""}</div>`;
 const recipeText = r => `${r.title}${r.credit?"\n"+r.credit:""}\n${r.makes?"Makes "+r.makes:"Serves "+r.serves} | Prep ${r.prep} | ${r.cookLabel||"Cook"} ${r.cook}${r.extra?" | "+r.extra:""}\n\nINGREDIENTS\n${r.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return r.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${r.tip?"\n\n"+(r.tipLabel||"Chef's tip")+": "+r.tip:""}`;
 const jokesHTML = c => { const j = Array.isArray(c.joke) ? c.joke : (c.joke ? [c.joke] : []);
   return j.map((x,k)=>`<details class="joke"><summary><b>${esc(c.jokeLabel)}${j.length>1?" #"+(k+1):""}:</b> ${esc(x.q)} <span class="tap">tap for the punchline</span></summary><div class="punch">${esc(x.a)}</div></details>`).join(""); };
+const creditHTML = r => `<div class="credit">${esc(r.credit)}${r.creditUrl?` &middot; <a href="${esc(r.creditUrl)}" target="_blank" rel="noopener">view original</a>`:""}</div>`;
 const initials = n => n.split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)?w:w[0]).slice(0,2).join("").toUpperCase();
 
 /* ---------- page layout: 20 pages ---------- */
@@ -698,7 +789,7 @@ function recipePage(c, idx, n){
       ${c.placeholder?`<div class="stampWrap"><div class="stamp">Recipe Coming Soon!</div></div>`:`<h2 class="rtitle">${esc(c.title)}</h2>`}
       ${c.recipePending?`<div class="stampWrap" style="margin-top:6px"><div class="stamp" style="font-size:20px">Recipe Coming Soon!</div></div>`:""}
       <div class="flour">${flourish(150)}</div>
-      <div class="meta">${meta}</div>${c.credit?`<div class="credit">${esc(c.credit)}</div>`:""}
+      <div class="meta">${meta}</div>${c.credit?creditHTML(c):""}
       <div class="cols"><div class="ing"><h3 class="sec">Ingredients</h3>${ing}</div><div class="dir"><h3 class="sec">Directions</h3>${dir}</div></div>
       ${tip?`<div class="tip">${tip}</div>`:""}
       ${bonusHTML(c.bonus,"cols",150)}
@@ -824,7 +915,7 @@ function openCard(i){
   const c=CHEFS[i]; cardIdx=i;
   document.getElementById("mcontent").innerHTML = `<div class="mhead"><div class="mchef">Chef No. ${i+1} &middot; ${esc(c.name)} &middot; ${esc(c.role)}</div>
     <h2>${esc(c.title)}</h2><div class="flour">${flourish(180)}</div>
-    <div class="meta"><span>${c.makes?"Makes "+esc(c.makes):"Serves "+esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}</div>${c.credit?`<div class="credit">${esc(c.credit)}</div>`:""}</div>
+    <div class="meta"><span>${c.makes?"Makes "+esc(c.makes):"Serves "+esc(c.serves)}</span><span>Prep ${esc(c.prep)}</span><span>${esc(c.cookLabel)} ${esc(c.cook)}</span>${c.extra?`<span>${esc(c.extra)}</span>`:""}</div>${c.credit?creditHTML(c):""}</div>
     <div class="story"><h3 class="sec">${esc(c.name.split(" ")[0])}'s Story</h3>${c.story.map(p=>`<p>${esc(p)}</p>`).join("")}
     ${jokesHTML(c)}</div>
     <div class="mgrid"><div class="ing"><h3 class="sec">Ingredients</h3><ul>${c.ingredients.map(li).join("")}</ul></div>
@@ -841,7 +932,7 @@ document.getElementById("mclose").onclick=closeCard; document.getElementById("md
 modal.addEventListener("click",e=>{ if(e.target===modal) closeCard(); });
 document.getElementById("mcopy").onclick=async()=>{
   const c=CHEFS[cardIdx]; const btn=document.getElementById("mcopy");
-  const txt=`${c.title}\nFrom ${c.name}, ${c.role}${c.credit?"\n"+c.credit:""}\n${c.makes?"Makes "+c.makes:"Serves "+c.serves} | Prep ${c.prep} | ${c.cookLabel} ${c.cook}${c.extra?" | "+c.extra:""}\n\nINGREDIENTS\n${c.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return c.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${c.tip?"\n\n"+c.tipLabel+": "+c.tip:""}${c.bonus?"\n\n\nBONUS RECIPE\n"+recipeText(c.bonus):""}\n\nOptima Labs Holiday Cookbook`;
+  const txt=`${c.title}\nFrom ${c.name}, ${c.role}${c.credit?"\n"+c.credit:""}${c.creditUrl?" ("+c.creditUrl+")":""}\n${c.makes?"Makes "+c.makes:"Serves "+c.serves} | Prep ${c.prep} | ${c.cookLabel} ${c.cook}${c.extra?" | "+c.extra:""}\n\nINGREDIENTS\n${c.ingredients.map(x=>x.startsWith("# ")?"\n"+x.slice(2).toUpperCase():"- "+x).join("\n")}\n\nDIRECTIONS\n${(()=>{let k=0;return c.steps.map(x=>x.startsWith("# ")?(k=0,"\n"+x.slice(2).toUpperCase()):(++k)+". "+x).join("\n");})()}${c.tip?"\n\n"+c.tipLabel+": "+c.tip:""}${c.bonus?"\n\n\nBONUS RECIPE\n"+recipeText(c.bonus):""}\n\nOptima Labs Holiday Cookbook`;
   try{ await navigator.clipboard.writeText(txt); btn.textContent="Copied!"; }catch(e){ btn.textContent="Copy not available here"; }
 };
 function zOrder(){ leaves.forEach((L,i)=>{ if(!L.dataset.anim) L.style.zIndex = i<flipped ? i+1 : LEAVES-i+1; }); }
